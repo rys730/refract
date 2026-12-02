@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "concurrently -k -n api,web -c teal,cyan \"npm:dev:api\" \"npm:dev:web\"",
-    "dev:api": "DIFF_VIEWER_ROOT=/agent tsx server/index.ts",
+    "dev:api": "tsx server/index.ts",
     "dev:web": "vite",
     "seed": "bash scripts/seed-sample-repo.sh",
     "build": "tsc -b && vite build",

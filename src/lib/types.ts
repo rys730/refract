@@ -54,3 +54,8 @@ export type FileDiff = {
 }
 
 export type ViewMode = 'unified' | 'split'
+
+export type DiscoveredRepo = {
+  path: string
+  name: string
+}

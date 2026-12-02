@@ -1,11 +1,12 @@
 import fs from 'node:fs'
+import os from 'node:os'
 import path from 'node:path'
 
-/** Absolute directory under which repo paths may be resolved. */
+/** Absolute directory under which repo paths may be resolved (and scanned). */
 export function getAllowedRoot(): string {
   const raw = process.env.DIFF_VIEWER_ROOT?.trim()
   if (raw) return path.resolve(raw)
-  return path.resolve(process.cwd(), '..')
+  return path.resolve(os.homedir())
 }
 
 /**

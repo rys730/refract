@@ -62,6 +62,11 @@ export default function App() {
     setError(null)
     try {
       const { repoPath: resolved } = await validateRepo(path)
+      try {
+        localStorage.setItem('refract:lastRepo', resolved)
+      } catch {
+        // ignore
+      }
       const branchData = await fetchBranches(resolved)
       setRepoPath(resolved)
       setBranches(branchData.branches)

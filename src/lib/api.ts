@@ -1,4 +1,4 @@
-import type { BranchInfo, CompareSummary, FileDiff } from './types'
+import type { BranchInfo, CompareSummary, DiscoveredRepo, FileDiff } from './types'
 
 async function parseJson<T>(res: Response): Promise<T> {
   const data = (await res.json()) as T & { error?: string }
@@ -15,6 +15,15 @@ export async function fetchConfig(): Promise<{
   defaultRepo: string
 }> {
   const res = await fetch('/api/config')
+  return parseJson(res)
+}
+
+export async function fetchRepos(): Promise<{
+  root: string
+  count: number
+  repos: DiscoveredRepo[]
+}> {
+  const res = await fetch('/api/repos')
   return parseJson(res)
 }
 

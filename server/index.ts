@@ -2,6 +2,7 @@ import cors from 'cors'
 import express from 'express'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { discoverGitRepos } from './discoverRepos.ts'
 import {
   compareRefs,
   getAllDiffs,
@@ -29,6 +30,22 @@ app.get('/api/config', (_req, res) => {
     allowedRoot: getAllowedRoot(),
     defaultRepo: DEFAULT_REPO,
   })
+})
+
+app.get('/api/repos', (_req, res) => {
+  try {
+    const root = getAllowedRoot()
+    const repos = discoverGitRepos(root)
+    res.json({
+      root,
+      count: repos.length,
+      repos,
+    })
+  } catch (err) {
+    res.status(500).json({
+      error: err instanceof Error ? err.message : 'Failed to discover repositories',
+    })
+  }
 })
 
 app.post('/api/repo', (req, res) => {

@@ -157,6 +157,13 @@ code {
   gap: 0.55rem;
 }
 
+.repo-label-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
 .repo-label {
   font-size: 0.78rem;
   font-weight: 600;
@@ -165,15 +172,42 @@ code {
   color: var(--muted);
 }
 
+.btn-ghost-sm {
+  border: none;
+  background: transparent;
+  color: var(--teal-deep);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  cursor: pointer;
+  padding: 0.15rem 0.25rem;
+}
+
+.btn-ghost-sm:hover:not(:disabled) {
+  color: var(--ink);
+}
+
+.btn-ghost-sm:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
 .repo-row {
   display: flex;
   gap: 0.65rem;
   flex-wrap: wrap;
+  align-items: flex-start;
+}
+
+.repo-combobox {
+  position: relative;
+  flex: 1 1 220px;
+  min-width: 0;
 }
 
 .repo-input {
-  flex: 1 1 220px;
-  min-width: 0;
+  width: 100%;
   border: 1px solid var(--line);
   background: rgba(255, 255, 255, 0.85);
   border-radius: 999px;
@@ -183,9 +217,69 @@ code {
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
+.repo-combobox.open .repo-input,
 .repo-input:focus {
   border-color: var(--teal);
   box-shadow: 0 0 0 3px var(--teal-soft), var(--shadow);
+}
+
+.repo-menu {
+  position: absolute;
+  z-index: 20;
+  top: calc(100% + 0.4rem);
+  left: 0;
+  right: 0;
+  margin: 0;
+  padding: 0.35rem;
+  list-style: none;
+  max-height: min(320px, 45vh);
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  background: rgba(255, 252, 248, 0.97);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(8px);
+}
+
+.repo-menu-empty {
+  padding: 0.75rem 0.9rem;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.repo-option {
+  display: grid;
+  gap: 0.15rem;
+  width: 100%;
+  text-align: left;
+  border: none;
+  background: transparent;
+  border-radius: 0.7rem;
+  padding: 0.65rem 0.85rem;
+  cursor: pointer;
+  color: inherit;
+}
+
+.repo-option:hover,
+.repo-option.highlight {
+  background: var(--teal-soft);
+}
+
+.repo-option.selected .repo-option-name {
+  color: var(--teal-deep);
+}
+
+.repo-option-name {
+  font-weight: 650;
+  font-size: 0.95rem;
+}
+
+.repo-option-path {
+  font-size: 0.78rem;
+  color: var(--muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .btn-primary {

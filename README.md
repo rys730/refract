@@ -11,20 +11,20 @@ npm run seed          # creates ./sample-repo with branches + commits
 npm run dev           # API on :8787, Vite on :5173
 ```
 
-Open **http://127.0.0.1:5173**. The home screen defaults to the seeded sample repo. Click **Open repo**, then compare `main`…`feature/quick-capture` (pre-selected when that branch is checked out).
+Open **http://127.0.0.1:5173**. The home screen lists git repositories discovered under `DIFF_VIEWER_ROOT` (dropdown; type to filter). It defaults to the last-opened repo, otherwise the seeded sample repo. Click **Open repo**, then compare `main`…`feature/quick-capture` (pre-selected when that branch is checked out). Use **Rescan** after cloning a new repo.
 
 ## Point at another repository
 
-1. On the home screen, paste an absolute path to a local git repo.
+1. On the home screen, pick a repo from the dropdown (search by name or path).
 2. Or set env vars before `npm run dev`:
 
 | Variable | Purpose | Default |
 |---|---|---|
-| `DIFF_VIEWER_ROOT` | Absolute root under which repo paths may resolve | Parent of the app cwd (`/agent` when started via `npm run dev`) |
-| `DIFF_VIEWER_REPO` | Default path shown in the picker | `./sample-repo` |
+| `DIFF_VIEWER_ROOT` | Absolute root under which repo paths may resolve (also the scan root) | User home directory |
+| `DIFF_VIEWER_REPO` | Preferred default when no last-used repo is stored | `./sample-repo` |
 | `PORT` | API port | `8787` |
 
-Paths outside `DIFF_VIEWER_ROOT` are rejected. The API never builds a shell string — it always spawns `git` with an argv vector and validates refs/file paths.
+Paths outside `DIFF_VIEWER_ROOT` are rejected. Discovery walks that jail (bounded depth, skips `node_modules`, `Library`, `.cache`, and other heavy trees). The API never builds a shell string — it always spawns `git` with an argv vector and validates refs/file paths.
 
 ## What you get
 
@@ -42,6 +42,7 @@ Paths outside `DIFF_VIEWER_ROOT` are rejected. The API never builds a shell stri
 | `server/index.ts` | Express API |
 | `server/git.ts` | Safe `git` invocations + diff parsing |
 | `server/pathSecurity.ts` | Root jail + ref/path sanitization |
+| `server/discoverRepos.ts` | Bounded git-repo scan under the jail |
 | `src/App.tsx` | App shell / compare flow |
 | `src/components/*` | Repo picker, header, file list, diff panels |
 | `scripts/seed-sample-repo.sh` | Demo repository |
